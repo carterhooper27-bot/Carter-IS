@@ -1,0 +1,96 @@
+/* Base styles */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f3f7ff;
+    color: #1f2933;
+}
+
+/* Header & nav */
+.site-header {
+    background: linear-gradient(135deg, #1b3b6f, #3b82f6);
+    color: #ffffff;
+    padding: 1rem 0;
+}
+
+.site-header a {
+    color: #e0f2fe;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.site-header a:hover {
+    text-decoration: underline;
+}
+
+/* Layout */
+.wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+.flex-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.main-content {
+    flex: 2 1 400px;
+}
+
+.sidebar {
+    flex: 1 1 260px;
+}
+
+/* Cards / blocks */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    margin-bottom: 1.5rem;
+}
+
+/* Typography & links */
+h1, h2, h3 {
+    color: #1b3b6f;
+}
+
+a {
+    color: #be185d;
+}
+
+a:hover {
+    color: #9d174d;
+}
+
+/* Image & media */
+.responsive-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* On-page anchor highlight */
+.anchor-target {
+    scroll-margin-top: 80px;
+}
+
+/* Simple footer */
+.site-footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* Make layout stack nicely on small screens */
+@media (max-width: 768px) {
+    .wrapper {
+        padding: 1.5rem 1rem 2.5rem;
+    }
+}

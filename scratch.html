@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ballroom Practice Lab (Scratch Page)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Custom stylesheet you built from scratch -->
+    <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrapper" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+        <div>
+            <h1 id="top" style="margin:0;">Ballroom Practice Lab</h1>
+            <p style="margin:0;">Scratch page – HTML &amp; CSS playground</p>
+        </div>
+        <nav>
+            <!-- Navigation back to professional-looking page + app page -->
+            <a href="index.html">← Back to Professional Site</a> |
+            <a href="app.html">Open Ballroom Practice App</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrapper">
+    <!-- On-page anchor link -->
+    <p>
+        Jump to:
+        <a href="#practice-video">Practice Video</a> ·
+        <a href="#tableau-viz">Tableau Visualization</a> ·
+        <a href="#top">Back to Top</a>
+    </p>
+
+    <div class="flex-layout">
+        <div class="main-content">
+            <section class="card">
+                <h2>Why I Love Ballroom</h2>
+                <img src="https://brightspotcdn.byu.edu/dims4/default/360b4cd/2147483647/strip/true/crop/2048x1365+0+0/resize/840x560!/quality/90/?url=https%3A%2F%2Fbrigham-young-brightspot-us-east-2.s3.us-east-2.amazonaws.com%2F8f%2F3a%2Ffa81a73240278bad46b00e66efc8%2Fblackpool2023-3-edit.JPG"
+                     alt="Ballroom dancers practicing"
+                     class="responsive-image">
+                <p>
+                    Ballroom gives the BYU Ballroom Dance Company the chance to experience different cultures, meet people around the world, and share the love of Jesus Christ through uplifting performance. I included ballroom in this project because it’s something I’m genuinely passionate about. This scratch page serves as a small “practice lab” where I showcase basic HTML and CSS concepts for my web development class.
+                </p>
+            </section>
+
+            <!-- Ordered list with nested unordered list -->
+            <section class="card">
+                <h2>Practice Plan</h2>
+                <p>
+                    Here is an example of a typical practice would look like!
+                </p>
+                <ol>
+                    <li>
+                        Warm Up (5–10 minutes)
+                        <ul>
+                            <li>Gentle stretching</li>
+                            <li>Basic walks &amp; posture drills</li>
+                            <li>Lunges and Basic Technique warm ups</li>
+                        </ul>
+                    </li>
+                    <li>Technique: frame, footwork, and timing</li>
+                    <li>Rounds with music</li>
+                    <li>Cool down and notes for next session</li>
+                </ol>
+            </section>
+
+            <!-- Embedded YouTube video (UPDATED) -->
+            <section class="card anchor-target" id="practice-video">
+                <h2>BYU Ballroom Dance</h2>
+                <p>
+                    Here is an embedded YouTube video of a Ballroom Practice Round.
+                </p>
+                <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;">
+                    <iframe
+                        src="https://www.youtube.com/embed/NPKgdGxWX2I?list=PL0nm_j0OU0GVCS5JpBIVeSbl0Z94ZOBgM"
+                        title="Ballroom Round"
+                        style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+            <!-- Embedded Tableau visualization -->
+            <section class="card anchor-target" id="tableau-viz">
+                <h2>Tableau Visualization (Sample Superstore)</h2>
+                <p>
+                    Below is a live Tableau Public dashboard embedded in the page. You can interact with
+                    filters and hover to see details.
+                </p>
+                <div style="position:relative;padding-bottom:65%;height:0;overflow:hidden;">
+                    <iframe
+                        src="https://public.tableau.com/views/SampleSuperstoreDashboard_16141402401930/SuperstoreDashboard?:showVizHome=no&:embed=true"
+                        title="Sample Superstore Dashboard"
+                        style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+                        frameborder="0"
+                        scrolling="no">
+                    </iframe>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sidebar content (extra divs for layout/blocks) -->
+        <aside class="sidebar">
+            <div class="card">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#top">Back to Top</a></li>
+                    <li><a href="#practice-video">Practice Video</a></li>
+                    <li><a href="#tableau-viz">Tableau Viz</a></li>
+                    <li><a href="app.html">Ballroom Combo App</a></li>
+                    <li><a href="index.html">Professional Site</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Fun Practice Ideas</h3>
+                <p>Try one of these to keep practice interesting:</p>
+                <ul>
+                    <li>Dance an entire round smiling the whole time.</li>
+                    <li>Film one dance and write down three things to improve.</li>
+                    <li>Practice with music at different tempos.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p>Scratch page for web development class – built by Carter Hooper.</p>
+</footer>
+
+</body>
+</html>

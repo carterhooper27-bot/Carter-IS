@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ballroom Practice Idea Generator – Mini Web App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        /* Simple, self-contained styling */
+        :root {
+            --bg: #020617;
+            --accent: #f97316;
+            --accent-soft: rgba(249, 115, 22, 0.1);
+            --text: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top, #111827 0, var(--bg) 55%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 18px;
+            padding: 1.75rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            margin-top: 0.25rem;
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        .back-links {
+            text-align: right;
+            font-size: 0.85rem;
+        }
+
+        .back-links a {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        .back-links a:hover {
+            text-decoration: underline;
+        }
+
+        .combo-card {
+            background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,64,175,0.9));
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .combo-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #bfdbfe;
+        }
+
+        .combo-main {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0.35rem 0 0.15rem;
+        }
+
+        .combo-meta {
+            font-size: 0.9rem;
+            color: #e5e7eb;
+            opacity: 0.9;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.65rem;
+        }
+
+        .chip {
+            padding: 0.25rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            background: rgba(15,23,42,0.8);
+            border: 1px solid rgba(191, 219, 254, 0.5);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 0.55rem 1.2rem;
+            background: var(--accent);
+            color: #111827;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: transform 0.08s ease-out, box-shadow 0.08s ease-out,
+                        background 0.15s ease-out;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.5);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(249, 115, 22, 0.55);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 6px 15px rgba(249, 115, 22, 0.4);
+        }
+
+        .secondary {
+            background: transparent;
+            color: var(--text);
+            box-shadow: none;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+        }
+
+        .secondary:hover {
+            background: rgba(15,23,42,0.9);
+        }
+
+        .log {
+            margin-top: 0.5rem;
+            padding: 0.75rem 0.9rem;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            font-size: 0.85rem;
+            max-height: 130px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            margin-bottom: 0.4rem;
+        }
+
+        .log-entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .pill {
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(148, 163, 184, 0.5);
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <header class="app-header">
+        <div>
+            <div class="app-title">Ballroom Combo Generator</div>
+            <p class="subtitle">
+                Click to get a random practice combo: dance, focus, and duration.
+            </p>
+        </div>
+        <div class="back-links">
+            <div><a href="scratch.html">← Back to Scratch Page</a></div>
+            <div><a href="index.html">← Professional Site</a></div>
+        </div>
+    </header>
+
+    <section class="combo-card" id="combo-card">
+        <div class="combo-label">Current Combo</div>
+        <p class="combo-main" id="combo-main">
+            Click “Generate Combo” to get your first practice idea.
+        </p>
+        <p class="combo-meta" id="combo-meta">
+            You’ll see a suggested dance, technique focus, and how long to work on it.
+        </p>
+        <div class="chip-row" id="combo-chips"></div>
+    </section>
+
+    <section class="controls">
+        <button id="generate-btn">Generate Combo</button>
+        <button class="secondary" id="save-btn">Save as Favorite</button>
+        <button class="secondary" id="clear-btn">Clear Favorites</button>
+    </section>
+
+    <section>
+        <div class="stats">
+            <span class="pill">Combos generated: <span id="combo-count">0</span></span>
+            <span class="pill">Favorites saved: <span id="favorite-count">0</span></span>
+        </div>
+
+        <div class="log" id="favorites-log">
+            <div class="log-entry">No favorites yet. Generate a combo you like and click “Save as Favorite.”</div>
+        </div>
+    </section>
+
+    <footer style="margin-top:1.2rem;font-size:0.75rem;color:#9ca3af;">
+        Built as a mini web app in collaboration with AI. Customize the dances or focuses to match your own practice.
+    </footer>
+</div>
+
+<script>
+    const dances = [
+        "Waltz", "Tango", "Foxtrot", "Viennese Waltz", "Quickstep",
+        "Cha Cha", "Samba", "Rumba", "Jive", "Paso Doble"
+    ];
+
+    const focuses = [
+        "frame & posture",
+        "footwork & ankles",
+        "timing & musicality",
+        "rotation & swing",
+        "connection with partner",
+        "expression & performance",
+        "floorcraft & spacing",
+        "rise & fall",
+        "hip action",
+        "shaping and lines"
+    ];
+
+    const durations = [
+        "5 minutes", "8 minutes", "10 minutes",
+        "12 minutes", "15 minutes", "20 minutes"
+    ];
+
+    const generateBtn = document.getElementById("generate-btn");
+    const saveBtn = document.getElementById("save-btn");
+    const clearBtn = document.getElementById("clear-btn");
+
+    const comboMain = document.getElementById("combo-main");
+    const comboMeta = document.getElementById("combo-meta");
+    const comboChips = document.getElementById("combo-chips");
+    const comboCountEl = document.getElementById("combo-count");
+    const favoriteCountEl = document.getElementById("favorite-count");
+    const favoritesLog = document.getElementById("favorites-log");
+
+    let currentCombo = null;
+    let comboCount = 0;
+    let favorites = [];
+
+    function randomFrom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateCombo() {
+        const dance = randomFrom(dances);
+        const focus = randomFrom(focuses);
+        const duration = randomFrom(durations);
+
+        currentCombo = { dance, focus, duration };
+
+        comboMain.textContent = `${dance} – ${focus}`;
+        comboMeta.textContent = `Work on this for about ${duration}. Try at least two rounds and note one thing you improved.`;
+
+        comboChips.innerHTML = "";
+        const chips = [
+            { label: "Dance", value: dance },
+            { label: "Focus", value: focus },
+            { label: "Duration", value: duration }
+        ];
+        chips.forEach(chip => {
+            const span = document.createElement("span");
+            span.className = "chip";
+            span.textContent = `${chip.label}: ${chip.value}`;
+            comboChips.appendChild(span);
+        });
+
+        comboCount++;
+        comboCountEl.textContent = comboCount.toString();
+    }
+
+    function renderFavorites() {
+        favoritesLog.innerHTML = "";
+        if (favorites.length === 0) {
+            const div = document.createElement("div");
+            div.className = "log-entry";
+            div.textContent = "No favorites yet. Generate a combo you like and click “Save as Favorite.”";
+            favoritesLog.appendChild(div);
+            favoriteCountEl.textContent = "0";
+            return;
+        }
+
+        favorites.forEach((fav, index) => {
+            const div = document.createElement("div");
+            div.className = "log-entry";
+            div.textContent = `${index + 1}. ${fav.dance} – ${fav.focus} (${fav.duration})`;
+            favoritesLog.appendChild(div);
+        });
+        favoriteCountEl.textContent = favorites.length.toString();
+    }
+
+    generateBtn.addEventListener("click", generateCombo);
+
+    saveBtn.addEventListener("click", () => {
+        if (!currentCombo) {
+            alert("Generate a combo first!");
+            return;
+        }
+        favorites.push({ ...currentCombo });
+        renderFavorites();
+    });
+
+    clearBtn.addEventListener("click", () => {
+        favorites = [];
+        renderFavorites();
+    });
+
+    // Initial render
+    renderFavorites();
+</script>
+</body>
+</html>
